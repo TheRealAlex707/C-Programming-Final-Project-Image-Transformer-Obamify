@@ -4,7 +4,6 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
-#include <stdbool.h> //adds booleans (true or false)
 
 void printPixelArrays(const unsigned char *img, int width, int height, int channels) {
 	FILE *pointer = fopen("Image1Array.txt", "a");
@@ -18,16 +17,9 @@ void printPixelArrays(const unsigned char *img, int width, int height, int chann
 				int index = (y * width + x) * channels;
 
 				/** Check if all color channels are 255 (pure white)
-				bool is_white = true;
 				for (int c = 0; c < channels; c++) {
-				if (img[index + c] != 255) {
-				is_white = false;
-				break;
-				}
-				}
-
-				if (is_white) {
-				continue; // Skip printing this pixel
+				if (img[index + c] != 255) { break; }
+				else { continue; }
 				} **/
 
 				fprintf(pointer, "Pixel (%d, %d): [", x, y);
