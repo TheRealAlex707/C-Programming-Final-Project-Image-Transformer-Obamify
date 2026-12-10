@@ -138,7 +138,7 @@ prompt_second_image:
         break;
 
        default:
-            printf("Invalid first image selection.\n");
+            printf("Invalid first image selection.\n"); //asks the user to select a valid first image
 			goto prompt_first_image;
             return 1;
    }
@@ -181,6 +181,7 @@ prompt_second_image:
 		}
 		printf("Image 1 (%s) loaded: %dx%d with %d channels\n", filename1, width1, height1, channels1);
 		printPixelArrays(img1, width1, height1, 3, 1);
+        readPixelArrays(1);
 		stbi_image_free(img1);
 		
 //Image 2 Processing
@@ -193,7 +194,25 @@ prompt_second_image:
 		}
 		printf("Image 2 (%s) loaded: %dx%d with %d channels\n", filename2, width2, height2, channels2);
 		printPixelArrays(img2, width2, height2, 3, 2);
+        readPixelArrays(2);
 		stbi_image_free(img2);
-		
+
+        for(int k = 0; k < width1 * height1; k++) //Get the colors from Array 1, compare to Array 2, closest match from Array 1 to Array 2 takes the position from Array 2
+        {
+            
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
 		return 0;
 	}
