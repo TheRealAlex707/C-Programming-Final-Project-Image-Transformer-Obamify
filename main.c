@@ -1,8 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
+
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
 
 typedef struct {
     int x;
@@ -39,24 +43,14 @@ void printPixelArrays(const unsigned char *img, int width, int height, int chann
 				// Calculate the starting index for pixel (x, y)
 				int index = (y * width + x) * channels;
 
-				/** Check if all color channels are 255 (pure white)
-				for (int c = 0; c < channels; c++) {
-				if (img[index + c] != 255) { break; }
-				else { continue; }
-				} **/
-
 				fprintf(pointer, "%d %d ", x, y);
-				printf("Pixel (%d, %d): [", x, y);
 				for (int c = 0; c < channels; c++) {
 					fprintf(pointer, "%u", img[index + c]);
-					printf("%u", img[index + c]);
 					if (c < channels - 1) {
 						fprintf(pointer, " ");
-						printf(", ");
 					}
 				}
 				fprintf(pointer, "\n");
-				printf("]\n");
 			}
 		}
 		fclose(pointer);
@@ -182,7 +176,6 @@ prompt_second_image:
 		printf("Image 1 (%s) loaded: %dx%d with %d channels\n", filename1, width1, height1, channels1);
 		printPixelArrays(img1, width1, height1, 3, 1);
         readPixelArrays(1);
-		stbi_image_free(img1);
 		
 //Image 2 Processing
     	int width2, height2, channels2;
@@ -190,29 +183,61 @@ prompt_second_image:
 		unsigned char *img2 = stbi_load(filename2, &width2, &height2, &channels2, 3);
 		if (img2 == NULL) {
 			printf("Error: Could not load %s.\n", filename2);
+			stbi_image_free(img1);
 			return 1;
 		}
 		printf("Image 2 (%s) loaded: %dx%d with %d channels\n", filename2, width2, height2, channels2);
 		printPixelArrays(img2, width2, height2, 3, 2);
         readPixelArrays(2);
-		stbi_image_free(img2);
 
-        for(int k = 0; k < width1 * height1; k++) //Get the colors from Array 1, compare to Array 2, closest match from Array 1 to Array 2 takes the position from Array 2
-        {
-            
+
+    int used[128 * 128] = {0}; // Initialize all elements to 0
+        for (int k = 0; k < 128 * 128; k++) {
+            int best_rgbdistance = 196608;
+            //int best_xydistance = 10000;
+            int best_j = -1; // Initialize best_j to -1 to indicate no match found yet
+
+            for (int j = 0; j < 128 * 128; j++) {
+                if (used[j] == 1) { continue;}
+                else {
+
+                int dr = img2[k * 3 + 0] - img1[j * 3 + 0];
+                int dg = img2[k * 3 + 1] - img1[j * 3 + 1];
+                int db = img2[k * 3 + 2] - img1[j * 3 + 2];
+                //printf("Comparing Image 2 index %d with Image 1 index %d\n", k, j);
+                int rgbdistance = dr * dr + dg * dg + db * db;
+
+                    // Find the best match based on rgbdistance
+                    if (rgbdistance < best_rgbdistance) {
+                        best_rgbdistance = rgbdistance;
+                        best_j = j; // Store the index of the best matching pixel
+                    }
+                    else { continue;}
+                }
+            }
+            //printf("Closest proximity for Image 2 index %d: %d\n", k, best_j);
+            used[best_j] = 1; // Mark this pixel as used to avoid reusing it in subsequent iterations
+            for (int c = 0; c < 3; c++) {
+                img2[k * 3 + c] = img1[best_j * 3 + c]; //swaps color values from the best matching pixel in img1 to the current pixel in img2
+            }
+        } // End of the outer loop for k
+
+
+
+
+        int result = stbi_write_jpg("product.jpg", 128, 128, 3, img2, 100);
+        if (result == 0) {
+            printf("\aError: Could not write product.jpg\n");
+            stbi_image_free(img2);
+            stbi_image_free(img1);
+            return 1;
+        }
+        else {
+            stbi_image_free(img2);
+            stbi_image_free(img1);
+            printf("\aProduct image written to product.jpg! (%s x %s)\n", filename1, filename2);
         }
 
+    return 0;         
+}// End of main function
 
-
-
-
-
-
-
-
-
-
-
-
-		return 0;
-	}
