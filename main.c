@@ -101,10 +101,10 @@ void printPixelArrays(const unsigned char *img, int width, int height, int chann
     int img_1, img_2;
 
 prompt_first_image:
-   printf("Select your first image (Enter number)\n 1-Obama\n 2-Sergio\n 3-Paul\n 4-HotDog\n 5-Four Corners\n");
+   printf("Select your first image (Enter number)\n 1-Obama\n 2-Ropa Vieja\n 3-Professor \n 4-Microsoft\n 5-Hot dog\n 6-Link\n");
    scanf("%d", &img_1);
 prompt_second_image:
-   printf("Select your second image (Enter number)\n 1-Obama\n 2-Sergio\n 3-Paul\n 4-HotDog\n 5-Four Corners\n");
+   printf("Select your first image (Enter number)\n 1-Obama\n 2-Ropa Vieja\n 3-Professor \n 4-Microsoft\n 5-Hot dog\n 6-Link\n");
    scanf("%d", &img_2);
    
    //write switch statement that matches the users choice to each file
@@ -116,20 +116,41 @@ prompt_second_image:
         break;
         
        case 2:
-            filename1 = "sergio.jpg";
+            filename1 = "ropaVieja.jpg";
         break;
         
        case 3:
-            filename1 = "paul.jpg";
+            filename1 = "teach.jpg";
         break;
 
        case 4:
-            filename1 = "hotdog.jpg";
+            filename1 = "FourCorners.jpg";
         break;
 
        case 5:
-            filename1 = "FourCorners.jpg";
+            filename1 = "hotdog.jpg";
         break;
+
+        case 6:
+
+            filename1 = "link.jpg";
+        break;
+//secret image optionz
+        case 7:
+           filename1 = "freehim.jpg";
+            break;
+        case 8:
+            filename1 = "sunshine.jpg";
+            break;
+        case 9:
+            filename1 = "fonti.jpg";
+            break;
+         case 10:
+            filename1 = "paul.jpg";
+            break;
+        case 11:
+            filename1 = "sergio.jpg";
+            break;
 
        default:
             printf("Invalid first image selection.\n"); //asks the user to select a valid first image
@@ -139,29 +160,50 @@ prompt_second_image:
    
    switch(img_2)
      {
-       case 1:
-           filename2 = "obama.jpg";
+           case 1:
+            filename2 = "obama.jpg";
         break;
         
        case 2:
-            filename2 = "sergio.jpg";
+            filename2 = "ropaVieja.jpg";
         break;
         
        case 3:
-            filename2 = "paul.jpg";
+            filename2 = "teach.jpg";
         break;
 
-		case 4:
-            filename2 = "hotdog.jpg";
-        break;
-
-       case 5:
+       case 4:
             filename2 = "FourCorners.jpg";
         break;
 
+       case 5:
+            filename2 = "hotdog.jpg";
+        break;
+
+        case 6:
+
+            filename2 = "link.jpg";
+        break;
+//secret photozz 
+        case 7:
+            filename2 = "freehim.jpg";
+            break;
+        case 8:
+            filename2 = "sunshine.jpg";
+            break;
+        case 9:
+            filename2 = "fonti.jpg";
+            break;
+        case 10:
+            filename2 = "paul.jpg";
+            break;
+        case 11:
+            filename2 = "sergio.jpg";
+            break;
+
        default:
-            printf("Invalid second image selection.\n");
-			goto prompt_second_image;
+            printf("Invalid first image selection.\n"); //asks the user to select a valid first image
+			goto prompt_first_image;
             return 1;
    }
 //Image 1 Processing
@@ -233,11 +275,15 @@ prompt_second_image:
             return 1;
         }
         else {
+            char status = 1;
             stbi_image_free(img2);
             stbi_image_free(img1);
             printf("\aProduct image written to product.jpg! (%s x %s)\n", filename1, filename2);
+            printf("Enter 2 to restart");
+            if (scanf(" %c", &status) == 1 && status == '2')
+             {
+                goto prompt_first_image;}
         }
 
     return 0;         
 }// End of main function
-
