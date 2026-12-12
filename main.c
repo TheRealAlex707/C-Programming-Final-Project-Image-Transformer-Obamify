@@ -101,10 +101,10 @@ void printPixelArrays(const unsigned char *img, int width, int height, int chann
     int img_1, img_2;
 
 prompt_first_image:
-   printf("Select your first image (Enter number)\n 1-Obama\n 2-Sergio\n 3-Paul\n 4-HotDog\n 5-Four Corners\n");
+   printf("Select your first image (Enter number)\n 1-Obama\n 2-Sergio\n 3-Paul\n 4-HotDog\n 5-Four Corners\n 6-link\n");
    scanf("%d", &img_1);
 prompt_second_image:
-   printf("Select your second image (Enter number)\n 1-Obama\n 2-Sergio\n 3-Paul\n 4-HotDog\n 5-Four Corners\n");
+   printf("Select your second image (Enter number)\n 1-Obama\n 2-Sergio\n 3-Paul\n 4-HotDog\n 5-Four Corners\n 6-link\n");
    scanf("%d", &img_2);
    
    //write switch statement that matches the users choice to each file
@@ -129,6 +129,11 @@ prompt_second_image:
 
        case 5:
             filename1 = "FourCorners.jpg";
+        break;
+
+        case 6:
+
+            filename1 = "link.jpg";
         break;
 
        default:
@@ -157,6 +162,10 @@ prompt_second_image:
 
        case 5:
             filename2 = "FourCorners.jpg";
+        break;
+
+        case 6:
+            filename2 = "link.jpg";
         break;
 
        default:
@@ -233,11 +242,15 @@ prompt_second_image:
             return 1;
         }
         else {
+            char status = 1;
             stbi_image_free(img2);
             stbi_image_free(img1);
             printf("\aProduct image written to product.jpg! (%s x %s)\n", filename1, filename2);
+            printf("Enter 2 to restart");
+            if (scanf(" %c", &status) == 1 && status == '2')
+             {
+                goto prompt_first_image;}
         }
 
     return 0;         
 }// End of main function
-
